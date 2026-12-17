@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
 """
 couvertures_domaine_public.py
-Remplace la couverture de 7 classiques par une illustration d'époque
-du DOMAINE PUBLIC (Wikimedia Commons), avec le titre et l'auteur par-dessus.
+Fabrique les couvertures des 36 livres avec des images du DOMAINE PUBLIC
+(Wikimedia Commons), avec le titre et l'auteur en bas :
+  - 7 classiques : une illustration de l'édition d'époque ;
+  - les 29 autres : une peinture de paysage ancienne (Van Gogh, Friedrich...).
 
 Utilisation (depuis le dossier du projet) :
     python3 outils/couvertures_domaine_public.py
 Il faut Pillow :  sudo apt install python3-pil   (ou : pip install --user pillow)
 
 Le script écrit images/livres/LIVn.png (même nom qu'avant : rien à changer dans la base).
-Les crédits des images sont dans LISEZMOI.md, partie « Crédits des images ».
+Les crédits de toutes les images sont écrits dans CREDITS_IMAGES.md.
 """
+import html
 import io
+import json
+import re
 import pathlib
 import sys
 import urllib.parse
@@ -44,6 +49,35 @@ CLASSIQUES = {
          "Ill. Theodor von Holst, 1831"),
 }
 
+# Les 29 autres livres : une peinture de paysage du domaine public
+AUTRES = {
+    1: ("L'Étranger", "Albert Camus"), 2: ("La Peste", "Albert Camus"),
+    3: ("Le Mythe de Sisyphe", "Albert Camus"), 4: ("La Métamorphose", "Franz Kafka"),
+    5: ("Le Procès", "Franz Kafka"), 6: ("Le Château", "Franz Kafka"),
+    8: ("Notre-Dame de Paris", "Victor Hugo"), 9: ("Le Petit Prince", "Antoine de Saint-Exupéry"),
+    10: ("Madame Bovary", "Gustave Flaubert"), 11: ("Germinal", "Émile Zola"),
+    12: ("Candide", "Voltaire"), 13: ("Le Comte de Monte-Cristo", "Alexandre Dumas"),
+    17: ("Le Rouge et le Noir", "Stendhal"), 18: ("Le Père Goriot", "Honoré de Balzac"),
+    19: ("Bel-Ami", "Guy de Maupassant"), 20: ("Les Fleurs du mal", "Charles Baudelaire"),
+    21: ("1984", "George Orwell"), 22: ("La Ferme des animaux", "George Orwell"),
+    23: ("Crime et Châtiment", "Fiodor Dostoïevski"), 25: ("Le Vieil Homme et la Mer", "Ernest Hemingway"),
+    26: ("Cent ans de solitude", "Gabriel García Márquez"), 27: ("L'Alchimiste", "Paulo Coelho"),
+    30: ("Le Hobbit", "J.R.R. Tolkien"), 31: ("L'Enfant noir", "Camara Laye"),
+    32: ("La Boîte à merveilles", "Ahmed Sefrioui"), 33: ("L'Enfant de sable", "Tahar Ben Jelloun"),
+    34: ("Les Mille et Une Nuits", "Anonyme"), 35: ("Le Petit Nicolas", "René Goscinny"),
+    36: ("Harry Potter à l'école des sorciers", "J.K. Rowling"),
+}
+
+# Catégories de Wikimedia Commons où l'on pioche les paysages (peintures du XIXe siècle)
+CATEGORIES_PAYSAGES = [
+    "Landscape paintings by Vincent van Gogh",
+    "Landscape paintings by Caspar David Friedrich",
+    "Romantic landscape paintings",
+    "Paintings of forests",
+]
+API = "https://commons.wikimedia.org/w/api.php"
+ENTETES = {"User-Agent": "BiblioSio/1.0 (projet etudiant BTS SIO; https://github.com/Yassir-aboulfarah/bibliosio)"}
+
 POLICES = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
            "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf"]
 POLICES_NORMALES = ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
@@ -61,10 +95,66 @@ def telecharger(fichier):
     """Télécharge l'image depuis Wikimedia Commons (version de 800 px de large)."""
     url = ("https://commons.wikimedia.org/wiki/Special:FilePath/"
            + urllib.parse.quote(fichier.replace(" ", "_")) + "?width=800")
-    requete = urllib.request.Request(url, headers={
-        "User-Agent": "BiblioSio/1.0 (projet etudiant BTS SIO; https://github.com/Yassir-aboulfarah/bibliosio)"})
+    return ouvrir_image(url)
+
+
+def ouvrir_image(url):
+    requete = urllib.request.Request(url, headers=ENTETES)
     with urllib.request.urlopen(requete, timeout=30) as reponse:
         return Image.open(io.BytesIO(reponse.read())).convert("RGB")
+
+
+def texte_simple(valeur, longueur=45):
+    """Enlève le HTML des métadonnées de Commons (ex. le nom du peintre)."""
+    texte = html.unescape(re.sub(r"<[^>]+>", " ", valeur or ""))
+    texte = re.sub(r"\s+", " ", texte).strip()
+    return texte if len(texte) <= longueur else texte[:longueur - 1].rstrip() + "…"
+
+
+def paysages_de_la_categorie(categorie):
+    """Les images du domaine public d'une catégorie Commons (dans l'ordre de la catégorie)."""
+    parametres = {
+        "action": "query", "format": "json", "formatversion": "2",
+        "generator": "categorymembers", "gcmtitle": "Category:" + categorie,
+        "gcmtype": "file", "gcmlimit": "60",
+        "prop": "imageinfo", "iiprop": "url|mime|extmetadata", "iiurlwidth": "800",
+        "iiextmetadatafilter": "LicenseShortName|Artist|ObjectName",
+    }
+    requete = urllib.request.Request(API + "?" + urllib.parse.urlencode(parametres), headers=ENTETES)
+    with urllib.request.urlopen(requete, timeout=30) as reponse:
+        donnees = json.load(reponse)
+    resultats = []
+    for page in sorted(donnees.get("query", {}).get("pages", []), key=lambda p: p.get("title", "")):
+        info = (page.get("imageinfo") or [{}])[0]
+        meta = info.get("extmetadata", {})
+        licence = meta.get("LicenseShortName", {}).get("value", "")
+        if "public domain" not in licence.lower() or info.get("mime") not in ("image/jpeg", "image/png"):
+            continue   # on ne garde que le domaine public
+        resultats.append({
+            "fichier": page["title"].removeprefix("File:"),
+            "page": info.get("descriptionurl", ""),
+            "image": info.get("thumburl") or info.get("url"),
+            "peintre": texte_simple(meta.get("Artist", {}).get("value", "")) or "artiste inconnu",
+            "oeuvre": texte_simple(meta.get("ObjectName", {}).get("value", ""), 60),
+        })
+    return resultats
+
+
+def choisir_paysages(nombre):
+    """Prend les paysages à tour de rôle dans chaque catégorie, sans doublon."""
+    listes = []
+    for categorie in CATEGORIES_PAYSAGES:
+        try:
+            listes.append(paysages_de_la_categorie(categorie))
+        except Exception as erreur:
+            print(f"Catégorie ignorée ({categorie}) : {erreur}")
+    choisis, deja = [], set()
+    for rang in range(max((len(l) for l in listes), default=0)):
+        for liste in listes:
+            if rang < len(liste) and liste[rang]["fichier"] not in deja:
+                deja.add(liste[rang]["fichier"])
+                choisis.append(liste[rang])
+    return choisis[:nombre]
 
 
 def remplir(image):
@@ -119,16 +209,41 @@ def couverture(image, titre, auteur, credit):
 
 def main():
     DOSSIER.mkdir(parents=True, exist_ok=True)
-    erreurs = 0
+    credits = ["# Crédits des images de BiblioSio", "",
+               "Toutes les couvertures utilisent des œuvres du **domaine public** trouvées sur Wikimedia Commons.",
+               "Le titre et l'auteur du livre sont ajoutés en bas par `outils/couvertures_domaine_public.py`.", "",
+               "| Livre | Image | Fichier Wikimedia Commons |", "|---|---|---|"]
+    faites, erreurs = 0, 0
+
     for id_livre, (titre, auteur, fichier, credit) in CLASSIQUES.items():
         try:
             image = telecharger(fichier)
             couverture(image, titre, auteur, credit).save(DOSSIER / f"LIV{id_livre}.png", optimize=True)
+            credits.append(f"| {titre} | {credit} | [{fichier}](https://commons.wikimedia.org/wiki/File:"
+                           f"{urllib.parse.quote(fichier.replace(' ', '_'))}) |")
+            faites += 1
             print(f"OK   LIV{id_livre}.png  {titre}")
         except Exception as erreur:   # on garde l'ancienne couverture si une image manque
             erreurs += 1
             print(f"ÉCHEC LIV{id_livre}.png  {titre} : {erreur}")
-    print(f"Terminé : {len(CLASSIQUES) - erreurs} couvertures créées, {erreurs} échec(s).")
+
+    paysages = choisir_paysages(len(AUTRES))
+    print(f"{len(paysages)} paysages du domaine public trouvés pour {len(AUTRES)} livres.")
+    for (id_livre, (titre, auteur)), paysage in zip(AUTRES.items(), paysages):
+        credit = "Peinture : " + paysage["peintre"]
+        try:
+            image = ouvrir_image(paysage["image"])
+            couverture(image, titre, auteur, credit).save(DOSSIER / f"LIV{id_livre}.png", optimize=True)
+            nom = (paysage["oeuvre"] + ", " if paysage["oeuvre"] else "") + paysage["peintre"]
+            credits.append(f"| {titre} | {nom} | [{paysage['fichier']}]({paysage['page']}) |")
+            faites += 1
+            print(f"OK   LIV{id_livre}.png  {titre}  ({paysage['peintre']})")
+        except Exception as erreur:
+            erreurs += 1
+            print(f"ÉCHEC LIV{id_livre}.png  {titre} : {erreur}")
+
+    (DOSSIER.parent.parent / "CREDITS_IMAGES.md").write_text("\n".join(credits) + "\n", encoding="utf-8")
+    print(f"Terminé : {faites} couvertures créées, {erreurs} échec(s). Crédits écrits dans CREDITS_IMAGES.md.")
 
 
 if __name__ == "__main__":

@@ -108,18 +108,9 @@ Bandeau violet `#4b2483`, accents orange-rouge `#e2401c` sous les titres et sur 
 
 ## Crédits des images
 
-- Logo (le hibou qui lit) et couvertures colorées `images/livres/LIV*.png` : créations originales pour BiblioSio.
-- Sept couvertures utilisent une illustration d'époque du **domaine public**, trouvée sur Wikimedia Commons.
-  Elles sont fabriquées par `outils/couvertures_domaine_public.py` :
-
-| Livre | Illustration | Fichier Wikimedia Commons |
-|---|---|---|
-| Les Misérables | d'après Émile Bayard (1862) | `Ebcosette.jpg` |
-| Les Trois Mousquetaires | Maurice Leloir (1894) | `Maurice Leloir - D'Artagnan et Constance Bonacieux.jpg` |
-| Vingt mille lieues sous les mers | Alphonse de Neuville (1869) | `Nautilus Neuville.JPG` |
-| Le Tour du monde en quatre-vingts jours | Alphonse de Neuville / Léon Benett (1873) | `'Around the World in Eighty Days' by Neuville and Benett 04.jpg` |
-| Don Quichotte | Gustave Doré (1863) | `Don Quijote and Sancho Panza.jpg` |
-| Orgueil et Préjugés | Hugh Thomson (1894) | `Benethom.gif` |
-| Frankenstein | Theodor von Holst (1831) | `Frontispiece to Frankenstein 1831.jpg` |
-
-Les couvertures des éditeurs actuels ne sont pas utilisées : elles sont protégées par le droit d'auteur.
+- Logo (le hibou qui lit) : création originale pour BiblioSio.
+- Couvertures `images/livres/LIV*.png` : œuvres du **domaine public** trouvées sur Wikimedia Commons
+  (illustrations des éditions d'époque pour 7 classiques, peintures de paysages anciennes pour les autres),
+  avec le titre et l'auteur ajoutés en bas par `outils/couvertures_domaine_public.py`.
+- La liste complète (œuvre, artiste, lien vers le fichier) est dans **`CREDITS_IMAGES.md`**, écrit par ce script.
+- Les couvertures des éditeurs actuels ne sont pas utilisées : elles sont protégées par le droit d'auteur.
