@@ -18,7 +18,14 @@ $compteurs = $bdd->query(
                 <li class="bonjour">Bonjour <?= e($_SESSION['maitresse_login']) ?></li>
                 <li><a href="maitresse.php"><?= icone('maitresse') ?> Espace maîtresse</a></li>
                 <li><a href="livre_form.php"><?= icone('plus') ?> Ajouter un livre</a></li>
-                <li><a href="deconnexion.php"><?= icone('sortie') ?> Se déconnecter</a></li>
+                <li><a href="mot_de_passe.php"><?= icone('crayon') ?> Changer mon mot de passe</a></li>
+                <li>
+                    <!-- Se déconnecter modifie quelque chose (la session) : c'est un formulaire POST, pas un lien -->
+                    <form class="form-deconnexion" method="post" action="deconnexion.php">
+                        <?= csrf_champ() ?>
+                        <button type="submit"><?= icone('sortie') ?> Se déconnecter</button>
+                    </form>
+                </li>
             <?php else: ?>
                 <li><a href="connexion.php"><?= icone('utilisateur') ?> Se connecter</a></li>
             <?php endif; ?>

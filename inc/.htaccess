@@ -1,0 +1,3 @@
+# Le dossier inc ne contient que des fichiers inclus par les pages :
+# personne ne doit pouvoir les ouvrir directement depuis le navigateur.
+Require all denied

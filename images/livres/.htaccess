@@ -1,0 +1,6 @@
+# Dossier des couvertures envoyées : on n'y exécute JAMAIS de code.
+# Même si un fichier PHP arrivait ici, le serveur refuserait de l'ouvrir.
+<FilesMatch "\.(php|phtml|phar|php\d|pht)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes

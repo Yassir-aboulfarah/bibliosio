@@ -424,3 +424,14 @@ section:first-child h2 { margin-top: .8rem; }
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
 }
+
+/* ---------- Ajouts : bouton « Se déconnecter » (formulaire POST qui ressemble à un lien) ---------- */
+.form-deconnexion { margin: 0; }
+.form-deconnexion button {
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: 0; border: 0; background: none; cursor: pointer;
+    font: inherit; color: var(--violet); text-decoration: underline;
+}
+.form-deconnexion button:hover, .form-deconnexion button:focus-visible { color: var(--accent); }
+.form-deconnexion .icone { width: 20px; height: 20px; }
+.alerte a { color: inherit; text-decoration: underline; }

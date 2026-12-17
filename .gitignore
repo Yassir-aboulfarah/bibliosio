@@ -1,0 +1,16 @@
+# Paramètres de connexion à la base : ils contiennent le mot de passe.
+# Le modèle à copier est inc/config_bdd.exemple.php
+inc/config_bdd.php
+
+# Couvertures envoyées depuis l'espace maîtresse (on garde seulement le dossier)
+images/livres/*
+!images/livres/.gitkeep
+!images/livres/.htaccess
+
+# Fichiers du système et des éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

@@ -16,13 +16,33 @@ session_set_cookie_params([
 ]);
 session_start();
 
+// Tu demandes au navigateur quelques protections en plus :
+//  - nosniff : il ne devine pas le type d'un fichier (une image reste une image)
+//  - DENY    : le site ne peut pas être affiché dans un cadre d'un autre site (clickjacking)
+//  - same-origin : l'adresse des pages n'est pas transmise aux autres sites
+header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: DENY');
+header('Referrer-Policy: same-origin');
+
+// Tu déconnectes la maîtresse après 30 minutes sans activité
+// (l'ordinateur de la classe peut rester allumé devant les élèves).
+if (!empty($_SESSION['maitresse_id'])) {
+    if (time() - ($_SESSION['derniere_activite'] ?? time()) > 30 * 60) {
+        $_SESSION = [];
+        session_regenerate_id(true);
+        $_SESSION['flash'][] = ['type' => 'info', 'message' => 'Tu as été déconnectée après 30 minutes sans activité.'];
+    } else {
+        $_SESSION['derniere_activite'] = time();
+    }
+}
+
 // Tu ouvres la connexion avec PDO.
 //  - ERRMODE_EXCEPTION : une erreur SQL déclenche une exception (pas d'erreur silencieuse)
 //  - FETCH_ASSOC       : tu récupères les lignes sous forme de tableaux associatifs
 //  - EMULATE_PREPARES à false : les requêtes préparées sont faites par MySQL lui-même
 try {
     $bdd = new PDO(
-        'mysql:host=' . BDD_HOTE . ';dbname=' . BDD_NOM . ';charset=utf8mb4',
+        'mysql:host=' . BDD_HOTE . ';port=' . BDD_PORT . ';dbname=' . BDD_NOM . ';charset=utf8mb4',
         BDD_UTILISATEUR,
         BDD_MOT_DE_PASSE,
         [
@@ -37,5 +57,5 @@ try {
     error_log('BiblioSio - connexion BDD impossible : ' . $e->getMessage());
     http_response_code(500);
     exit('<p style="font-family:sans-serif">La bibliothèque est momentanément indisponible : '
-       . 'la connexion à la base de données a échoué. Vérifie les réglages de inc/config.php.</p>');
+       . 'la connexion à la base de données a échoué. Vérifie les réglages de inc/config_bdd.php.</p>');
 }

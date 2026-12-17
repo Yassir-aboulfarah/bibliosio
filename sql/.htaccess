@@ -1,0 +1,3 @@
+# Le dossier sql contient le script de la base (et le hash du compte maîtresse) :
+# il sert à installer la base, pas à être téléchargé depuis le site.
+Require all denied

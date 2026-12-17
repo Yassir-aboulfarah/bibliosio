@@ -36,6 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             session_regenerate_id(true);
             $_SESSION['maitresse_id']    = (int) $compte['IdMAITRESSE'];
             $_SESSION['maitresse_login'] = $compte['LoginMaitresse'];
+            $_SESSION['derniere_activite'] = time();
             unset($_SESSION['echecs_connexion'], $_SESSION['dernier_echec']);
             flash('succes', 'Bienvenue dans l\'espace maîtresse !');
             rediriger('maitresse.php');

@@ -4,6 +4,13 @@
 // =====================================================================
 require_once __DIR__ . '/inc/init.php';
 
+// Tu acceptes seulement le formulaire POST du bouton « Se déconnecter » (avec son jeton CSRF) :
+// un simple lien ou une image piégée sur un autre site ne peut pas te déconnecter.
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    rediriger('index.php');
+}
+csrf_verifier();
+
 // Tu vides la session, tu supprimes son cookie, puis tu la détruis.
 $_SESSION = [];
 if (ini_get('session.use_cookies')) {

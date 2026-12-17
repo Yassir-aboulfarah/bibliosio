@@ -18,11 +18,24 @@ $livres = $bdd->query(
      ORDER BY L.TitreLivre'
 )->fetchAll();
 
+// Le mot de passe de départ est écrit dans le script SQL et dans le LISEZMOI :
+// tout le monde le connaît. Tant qu'il n'est pas changé, tu affiches un avertissement.
+$req = $bdd->prepare('SELECT MdpMaitresse FROM MAITRESSE WHERE IdMAITRESSE = :id');
+$req->execute(['id' => $_SESSION['maitresse_id']]);
+$mdpDeDepart = password_verify(MDP_DE_DEPART, (string) $req->fetchColumn());
+
 $titrePage  = 'Espace maîtresse';
 $pageActive = 'maitresse';
 $iconePage  = 'maitresse';
 require __DIR__ . '/inc/entete.php';
 ?>
+
+<?php if ($mdpDeDepart): ?>
+    <div class="alerte alerte-erreur" role="alert">
+        Tu utilises encore le mot de passe de départ, connu de tout le monde.
+        <a href="mot_de_passe.php">Change-le maintenant</a>, surtout avant la mise en ligne.
+    </div>
+<?php endif; ?>
 
 <p class="actions">
     <a class="bouton" href="livre_form.php"><?= icone('plus') ?> Ajouter un livre</a>
