@@ -16,3 +16,6 @@ desktop.ini
 .vscode/
 .idea/
 *.log
+
+# Fichiers compilés de Python
+__pycache__/
