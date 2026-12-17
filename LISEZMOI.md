@@ -41,7 +41,7 @@ Avec **InfinityFree**, c'est la même méthode : l'hôte MySQL, le nom de la bas
 
 Attention : sur le serveur Linux, les noms de tables respectent les majuscules (`LIVRE` n'est pas `livre`). Le code utilise exactement les noms du script SQL.
 
-PHP 8.0 ou plus est nécessaire, avec les extensions `pdo_mysql` et `fileinfo` (actives par défaut sous WAMP et XAMPP).
+PHP 8.0 ou plus est nécessaire, avec les extensions `pdo_mysql`, `fileinfo` et `mbstring` (actives par défaut sous WAMP et XAMPP ; sous Ubuntu : `sudo apt install php-mysql php-mbstring`).
 
 ## Organisation des fichiers
 
