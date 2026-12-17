@@ -16,6 +16,10 @@
 -- =====================================================================
 
 
+-- Tu indiques que ce script est écrit en UTF-8 (accents, tirets « – »),
+-- sinon un client MySQL réglé en latin1 abîme les accents (Ã©).
+SET NAMES utf8mb4;
+
 -- ---------------------------------------------------------------------
 -- 1. Tu crées la base de données
 -- ---------------------------------------------------------------------
@@ -167,45 +171,45 @@ INSERT INTO `ELEVE` (`IdELEVE`, `NomEleve`, `PrenomEleve`, `ImageEleve`) VALUES
 (26, 'Z', 'Zack', 'IMAGE26'),
 (27, 'AA', 'Laurent', 'IMAGE27');
 
--- Tu insères les 36 livres. Pour l'instant, tu les mets tous à l'état 1
+-- Tu insères les 36 livres (de vrais titres d'auteurs : Camus, Kafka, Hugo...). Pour l'instant, tu les mets tous à l'état 1
 -- (Disponible), puisque la table EMPRUNT est encore vide.
 INSERT INTO `LIVRE` (`IdLIVRE`, `TitreLivre`, `CdETAT`, `ImageLivre`) VALUES
-(1, 'LIVRE A', 1, 'LIV1.png'),
-(2, 'LIVRE B', 1, 'LIV2.png'),
-(3, 'LIVRE C', 1, 'LIV3.png'),
-(4, 'LIVRE D', 1, 'LIV4.png'),
-(5, 'LIVRE E', 1, 'LIV5.png'),
-(6, 'LIVRE F', 1, 'LIV6.png'),
-(7, 'LIVRE G', 1, 'LIV7.png'),
-(8, 'LIVRE H', 1, 'LIV8.png'),
-(9, 'LIVRE I', 1, 'LIV9.png'),
-(10, 'LIVRE J', 1, 'LIV10.png'),
-(11, 'LIVRE K', 1, 'LIV11.png'),
-(12, 'LIVRE L', 1, 'LIV12.png'),
-(13, 'LIVRE M', 1, 'LIV13.png'),
-(14, 'LIVRE N', 1, 'LIV14.png'),
-(15, 'LIVRE O', 1, 'LIV15.png'),
-(16, 'LIVRE P', 1, 'LIV16.png'),
-(17, 'LIVRE Q', 1, 'LIV17.png'),
-(18, 'LIVRE R', 1, 'LIV18.png'),
-(19, 'LIVRE S', 1, 'LIV19.png'),
-(20, 'LIVRE T', 1, 'LIV20.png'),
-(21, 'LIVRE U', 1, 'LIV21.png'),
-(22, 'LIVRE V', 1, 'LIV22.png'),
-(23, 'LIVRE W', 1, 'LIV23.png'),
-(24, 'LIVRE X', 1, 'LIV24.png'),
-(25, 'LIVRE Y', 1, 'LIV25.png'),
-(26, 'LIVRE Z', 1, 'LIV26.png'),
-(27, 'LIVRE 1', 1, 'LIV27.png'),
-(28, 'LIVRE 2', 1, 'LIV28.png'),
-(29, 'LIVRE 3', 1, 'LIV29.png'),
-(30, 'LIVRE 4', 1, 'LIV30.png'),
-(31, 'LIVRE 5', 1, 'LIV31.png'),
-(32, 'LIVRE 6', 1, 'LIV32.png'),
-(33, 'LIVRE 7', 1, 'LIV33.png'),
-(34, 'LIVRE 8', 1, 'LIV34.png'),
-(35, 'LIVRE 9', 1, 'LIV35.png'),
-(36, 'LIVRE 0', 1, 'LIV36.png');
+(1, 'L''Étranger – Albert Camus', 1, 'LIV1.png'),
+(2, 'La Peste – Albert Camus', 1, 'LIV2.png'),
+(3, 'Le Mythe de Sisyphe – Albert Camus', 1, 'LIV3.png'),
+(4, 'La Métamorphose – Franz Kafka', 1, 'LIV4.png'),
+(5, 'Le Procès – Franz Kafka', 1, 'LIV5.png'),
+(6, 'Le Château – Franz Kafka', 1, 'LIV6.png'),
+(7, 'Les Misérables – Victor Hugo', 1, 'LIV7.png'),
+(8, 'Notre-Dame de Paris – Victor Hugo', 1, 'LIV8.png'),
+(9, 'Le Petit Prince – Antoine de Saint-Exupéry', 1, 'LIV9.png'),
+(10, 'Madame Bovary – Gustave Flaubert', 1, 'LIV10.png'),
+(11, 'Germinal – Émile Zola', 1, 'LIV11.png'),
+(12, 'Candide – Voltaire', 1, 'LIV12.png'),
+(13, 'Le Comte de Monte-Cristo – Alexandre Dumas', 1, 'LIV13.png'),
+(14, 'Les Trois Mousquetaires – Alexandre Dumas', 1, 'LIV14.png'),
+(15, 'Vingt mille lieues sous les mers – Jules Verne', 1, 'LIV15.png'),
+(16, 'Le Tour du monde en quatre-vingts jours – Jules Verne', 1, 'LIV16.png'),
+(17, 'Le Rouge et le Noir – Stendhal', 1, 'LIV17.png'),
+(18, 'Le Père Goriot – Honoré de Balzac', 1, 'LIV18.png'),
+(19, 'Bel-Ami – Guy de Maupassant', 1, 'LIV19.png'),
+(20, 'Les Fleurs du mal – Charles Baudelaire', 1, 'LIV20.png'),
+(21, '1984 – George Orwell', 1, 'LIV21.png'),
+(22, 'La Ferme des animaux – George Orwell', 1, 'LIV22.png'),
+(23, 'Crime et Châtiment – Fiodor Dostoïevski', 1, 'LIV23.png'),
+(24, 'Don Quichotte – Miguel de Cervantès', 1, 'LIV24.png'),
+(25, 'Le Vieil Homme et la Mer – Ernest Hemingway', 1, 'LIV25.png'),
+(26, 'Cent ans de solitude – Gabriel García Márquez', 1, 'LIV26.png'),
+(27, 'L''Alchimiste – Paulo Coelho', 1, 'LIV27.png'),
+(28, 'Orgueil et Préjugés – Jane Austen', 1, 'LIV28.png'),
+(29, 'Frankenstein – Mary Shelley', 1, 'LIV29.png'),
+(30, 'Le Hobbit – J.R.R. Tolkien', 1, 'LIV30.png'),
+(31, 'L''Enfant noir – Camara Laye', 1, 'LIV31.png'),
+(32, 'La Boîte à merveilles – Ahmed Sefrioui', 1, 'LIV32.png'),
+(33, 'L''Enfant de sable – Tahar Ben Jelloun', 1, 'LIV33.png'),
+(34, 'Les Mille et Une Nuits – Anonyme', 1, 'LIV34.png'),
+(35, 'Le Petit Nicolas – René Goscinny', 1, 'LIV35.png'),
+(36, 'Harry Potter à l''école des sorciers – J.K. Rowling', 1, 'LIV36.png');
 
 -- Tu n'insères aucun emprunt pour l'instant : la table EMPRUNT reste vide.
 -- Tu l'alimenteras plus tard depuis l'application PHP.
