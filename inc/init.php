@@ -24,13 +24,13 @@ header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('Referrer-Policy: same-origin');
 
-// Tu déconnectes la maîtresse après 30 minutes sans activité
+// Tu déconnectes la maîtresse (ou l'élève) après 30 minutes sans activité
 // (l'ordinateur de la classe peut rester allumé devant les élèves).
-if (!empty($_SESSION['maitresse_id'])) {
+if (!empty($_SESSION['maitresse_id']) || !empty($_SESSION['eleve_id'])) {
     if (time() - ($_SESSION['derniere_activite'] ?? time()) > 30 * 60) {
         $_SESSION = [];
         session_regenerate_id(true);
-        $_SESSION['flash'][] = ['type' => 'info', 'message' => 'Tu as été déconnectée après 30 minutes sans activité.'];
+        $_SESSION['flash'][] = ['type' => 'info', 'message' => 'Tu as été déconnecté(e) après 30 minutes sans activité.'];
     } else {
         $_SESSION['derniere_activite'] = time();
     }

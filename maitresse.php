@@ -48,6 +48,7 @@ require __DIR__ . '/inc/entete.php';
 <p class="actions">
     <a class="bouton" href="livre_form.php"><?= icone('plus') ?> Ajouter un livre</a>
     <a class="bouton bouton-secondaire" href="emprunt.php"><?= icone('fleche') ?> Prêter un livre</a>
+    <a class="bouton bouton-secondaire" href="eleves.php"><?= icone('utilisateur') ?> Les élèves</a>
 </p>
 
 <h2>Les <?= count($livres) ?> livres de la bibliothèque</h2>

@@ -18,6 +18,7 @@ $compteurs = $bdd->query(
                 <li class="bonjour">Bonjour <?= e($_SESSION['maitresse_login']) ?></li>
                 <li><a href="maitresse.php"><?= icone('maitresse') ?> Espace maîtresse</a></li>
                 <li><a href="livre_form.php"><?= icone('plus') ?> Ajouter un livre</a></li>
+                <li><a href="eleves.php"><?= icone('utilisateur') ?> Les élèves</a></li>
                 <li><a href="mot_de_passe.php"><?= icone('crayon') ?> Changer mon mot de passe</a></li>
                 <li>
                     <!-- Se déconnecter modifie quelque chose (la session) : c'est un formulaire POST, pas un lien -->
@@ -26,8 +27,18 @@ $compteurs = $bdd->query(
                         <button type="submit"><?= icone('sortie') ?> Se déconnecter</button>
                     </form>
                 </li>
+            <?php elseif (est_eleve_connecte()): ?>
+                <li class="bonjour">Bonjour <?= e($_SESSION['eleve_prenom']) ?></li>
+                <li><a href="eleve.php"><?= icone('utilisateur') ?> Mon espace</a></li>
+                <li>
+                    <form class="form-deconnexion" method="post" action="deconnexion.php">
+                        <?= csrf_champ() ?>
+                        <button type="submit"><?= icone('sortie') ?> Se déconnecter</button>
+                    </form>
+                </li>
             <?php else: ?>
-                <li><a href="connexion.php"><?= icone('utilisateur') ?> Se connecter</a></li>
+                <li><a href="connexion_eleve.php"><?= icone('utilisateur') ?> Connexion élève</a></li>
+                <li><a href="connexion.php"><?= icone('maitresse') ?> Connexion maîtresse</a></li>
             <?php endif; ?>
         </ul>
 
@@ -58,6 +69,7 @@ $compteurs = $bdd->query(
         <li><a href="index.php">Accueil</a></li>
         <li><a href="catalogue.php">Catalogue</a></li>
         <li><a href="catalogue.php?etat=<?= ETAT_DISPONIBLE ?>">Livres disponibles</a></li>
+        <li><a href="eleve.php">Espace élève</a></li>
         <li><a href="maitresse.php">Espace maîtresse</a></li>
     </ul>
     <p><?= e(APP_NOM) ?> · Atelier professionnel BTS SIO SLAM · <?= date('Y') ?></p>

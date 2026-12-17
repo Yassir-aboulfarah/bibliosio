@@ -16,6 +16,9 @@ Application web PHP de la bibliothèque de la classe (atelier professionnel BTS 
 | `mot_de_passe.php` | Changer le mot de passe de la maîtresse | Maîtresse |
 | `emprunt.php` | Prêter un livre disponible à un élève, avec la date de retour prévue | Maîtresse |
 | `emprunt_retour.php` | Noter le retour d'un livre (bouton « Rendu ») | Maîtresse |
+| `eleves.php`, `eleve_compte.php` | Créer le compte d'un élève, lui donner un nouveau mot de passe, fermer le compte | Maîtresse |
+| `connexion_eleve.php` | Connexion d'un élève | Public |
+| `eleve.php` | Espace élève : ses livres en cours (date de retour, retard) et ses anciens emprunts | Élève |
 
 ## Installation (WAMP, XAMPP, MAMP ou Laragon)
 
@@ -40,6 +43,8 @@ GitHub stocke le code mais n'exécute pas le PHP : l'application est déployée 
 7. Teste en ligne : le catalogue, une fiche, la connexion avec le nouveau mot de passe (pas d'avertissement rouge), puis l'ajout d'un livre avec une image (ça vérifie que PHP peut écrire dans `images/livres/`).
 
 Avec **InfinityFree**, c'est la même méthode : l'hôte MySQL, le nom de la base et l'utilisateur sont affichés dans le panneau (rubrique MySQL Databases), et les fichiers vont dans le dossier `htdocs`, en FTP.
+
+Base déjà installée avant les comptes élèves ? Lance une fois `sql/maj_comptes_eleves.sql` (phpMyAdmin > SQL) : il ajoute les colonnes `LoginEleve` et `MdpEleve` à la table ELEVE.
 
 Attention : sur le serveur Linux, les noms de tables respectent les majuscules (`LIVRE` n'est pas `livre`). Le code utilise exactement les noms du script SQL.
 
@@ -94,6 +99,7 @@ bibliosio/
 | `mot_de_passe.php` + avertissement « mot de passe de départ » | Changer le mot de passe sans passer par phpMyAdmin, 12 caractères minimum |
 | Déconnexion après 30 minutes sans activité | L'ordinateur de la classe peut rester allumé devant les élèves |
 | En-têtes `nosniff`, `X-Frame-Options`, `Referrer-Policy` | Protections supplémentaires du navigateur (type de fichier, clickjacking) |
+| Comptes élèves (`eleves.php`, `connexion_eleve.php`, `eleve.php`) + colonnes `LoginEleve` et `MdpEleve` dans ELEVE | Chaque élève voit ses propres emprunts. La maîtresse crée les comptes (pas d'e-mail en primaire) ; le mot de passe est tiré au hasard, affiché une seule fois, stocké en hash |
 | Prêt et retour des livres (`emprunt.php`, `emprunt_retour.php`) | La table EMPRUNT est enfin remplie par l'application : la fiche affiche la date de retour prévue, le tableau de bord montre l'élève et les retards |
 
 ## Liens

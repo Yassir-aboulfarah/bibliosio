@@ -62,7 +62,10 @@ CREATE TABLE ELEVE (
    NomEleve     VARCHAR(45)   NOT NULL,                 -- le nom est obligatoire
    PrenomEleve  VARCHAR(45)   NOT NULL,                 -- le prénom est obligatoire
    ImageEleve   VARCHAR(255)  NULL,                     -- tu stockes le chemin de la photo (facultatif)
-   PRIMARY KEY (IdELEVE)
+   LoginEleve   VARCHAR(45)   NULL,                     -- identifiant du compte élève (vide = pas de compte)
+   MdpEleve     VARCHAR(255)  NULL,                     -- HASH du mot de passe, jamais le mot de passe
+   PRIMARY KEY (IdELEVE),
+   UNIQUE KEY uq_login_eleve (LoginEleve)               -- deux élèves ne peuvent pas avoir le même identifiant
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Tu crées la table LIVRE : une ligne par livre de la bibliothèque.

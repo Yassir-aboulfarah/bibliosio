@@ -34,6 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Tu changes l'identifiant de session à la connexion
             // (protection contre la fixation de session).
             session_regenerate_id(true);
+            unset($_SESSION['eleve_id'], $_SESSION['eleve_prenom']);   // une seule personne connectée à la fois
             $_SESSION['maitresse_id']    = (int) $compte['IdMAITRESSE'];
             $_SESSION['maitresse_login'] = $compte['LoginMaitresse'];
             $_SESSION['derniere_activite'] = time();
@@ -56,6 +57,7 @@ require __DIR__ . '/inc/entete.php';
 ?>
 
 <p>Cet espace est réservé à la maîtresse : il permet d'ajouter, de modifier et de retirer des livres.</p>
+<p>Tu es un élève ? <a href="connexion_eleve.php">Connecte-toi ici</a>.</p>
 
 <?php if ($erreur): ?>
     <div class="alerte alerte-erreur" role="alert"><?= e($erreur) ?></div>

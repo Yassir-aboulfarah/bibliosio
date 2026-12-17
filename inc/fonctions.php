@@ -81,6 +81,53 @@ function exiger_connexion(): void
 }
 
 // ---------------------------------------------------------------------
+//  Espace élève
+// ---------------------------------------------------------------------
+function est_eleve_connecte(): bool
+{
+    return !empty($_SESSION['eleve_id']);
+}
+
+/** Tu places cet appel en haut de chaque page réservée à un élève. */
+function exiger_eleve(): void
+{
+    if (!est_eleve_connecte()) {
+        flash('info', 'Connecte-toi avec ton compte élève.');
+        rediriger('connexion_eleve.php');
+    }
+}
+
+/** Fabrique un identifiant libre du type « aude.a » (puis « aude.a2 », « aude.a3 »...). */
+function generer_login_eleve(PDO $bdd, string $prenom, string $nom): string
+{
+    $accents = ['à' => 'a', 'â' => 'a', 'ä' => 'a', 'á' => 'a', 'ç' => 'c', 'é' => 'e', 'è' => 'e', 'ê' => 'e',
+                'ë' => 'e', 'î' => 'i', 'ï' => 'i', 'í' => 'i', 'ô' => 'o', 'ö' => 'o', 'ó' => 'o', 'ù' => 'u',
+                'û' => 'u', 'ü' => 'u', 'ú' => 'u', 'ÿ' => 'y', 'ñ' => 'n', 'œ' => 'oe', 'æ' => 'ae'];
+    $nettoyer = fn(string $t) => preg_replace('/[^a-z0-9]/', '', strtr(mb_strtolower($t), $accents));
+    $base = substr($nettoyer($prenom) . '.' . $nettoyer($nom), 0, 40);
+    $req = $bdd->prepare('SELECT COUNT(*) FROM ELEVE WHERE LoginEleve = :login');
+    $login = $base;
+    for ($n = 2; ; $n++) {
+        $req->execute(['login' => $login]);
+        if ((int) $req->fetchColumn() === 0) {
+            return $login;
+        }
+        $login = $base . $n;
+    }
+}
+
+/** Un mot de passe facile à lire pour un enfant : deux mots + trois chiffres (ex. « lune-chat-482 »). */
+function generer_mdp_eleve(): string
+{
+    $mots = ['lune', 'chat', 'pomme', 'velo', 'nuage', 'tigre', 'livre', 'ocean', 'fleur', 'robot',
+             'piano', 'zebre', 'cerise', 'etoile', 'sapin', 'canard', 'fusee', 'koala', 'citron', 'dragon',
+             'plume', 'lapin', 'soleil', 'tortue', 'bateau', 'renard', 'olive', 'castor', 'neige', 'hibou',
+             'mangue', 'orage'];
+    return $mots[random_int(0, count($mots) - 1)] . '-' . $mots[random_int(0, count($mots) - 1)]
+         . '-' . random_int(100, 999);
+}
+
+// ---------------------------------------------------------------------
 //  Accès aux données
 // ---------------------------------------------------------------------
 function liste_etats(PDO $bdd): array
