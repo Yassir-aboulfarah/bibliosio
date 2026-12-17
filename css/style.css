@@ -1,0 +1,426 @@
+/* =====================================================================
+   BiblioSio : feuille de style
+   Charte : bandeau violet, accents orange-rouge, fond lavande,
+   cartes blanches arrondies, police arrondie Dosis.
+   ===================================================================== */
+
+:root {
+    --violet: #4b2483;
+    --violet-fonce: #351760;
+    --violet-clair: #7a4fb8;
+    --accent: #e2401c;          /* orange-rouge des soulignés */
+    --accent-fonce: #b8300f;
+    --fond: #f2eff7;            /* lavande très claire */
+    --bordure: #d8d0e6;
+    --blanc: #fff;
+    --texte: #2f2a38;
+    --texte-doux: #5d5669;
+    --vert: #1f7a3a;
+    --vert-fond: #e3f4e7;
+    --orange-fond: #fdeae4;
+    --gris: #5f5f6b;
+    --gris-fond: #ececf1;
+    --rayon: 22px;
+    --police: 'Dosis', 'Trebuchet MS', Arial, sans-serif;
+}
+
+html { font-size: 106%; }
+html.texte-grand { font-size: 125%; }
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+    margin: 0;
+    font-family: var(--police);
+    font-weight: 500;
+    line-height: 1.65;
+    color: var(--texte);
+    background: var(--fond);
+}
+
+a { color: var(--violet); }
+a:hover { color: var(--accent-fonce); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.visuellement-cache {
+    position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+}
+.lien-evitement {
+    position: absolute; left: 1rem; top: -4rem; z-index: 10;
+    background: var(--violet); color: #fff; padding: .5rem 1rem; border-radius: 0 0 8px 8px;
+}
+.lien-evitement:focus { top: 0; }
+
+.icone { width: 1.4em; height: 1.4em; vertical-align: -0.3em; flex-shrink: 0; }
+
+/* ---------- Barre d'outils (en haut, sur fond blanc) ---------- */
+.barre-outils {
+    background: var(--blanc);
+    display: flex; justify-content: flex-end;
+    padding: .55rem 1.5rem;
+}
+.pilule {
+    font: inherit; font-size: .85rem; font-weight: 600; color: var(--violet);
+    background: var(--blanc); border: 1.5px solid var(--violet);
+    border-radius: 999px; padding: .15rem .9rem; cursor: pointer;
+    display: inline-flex; align-items: center; gap: .35rem;
+}
+.pilule[aria-pressed="true"] { background: var(--violet); color: #fff; }
+
+/* ---------- En-tête violet ---------- */
+.entete {
+    position: relative;
+    background: var(--violet);
+    min-height: 126px;
+    display: flex; align-items: stretch; justify-content: flex-end;
+    padding-left: 340px;
+}
+
+/* Le logo est posé dans une "bulle" blanche qui déborde sur le bandeau */
+.logo {
+    position: absolute; left: 0; top: 0; z-index: 2;
+    width: 330px; height: 172px;
+    display: flex; align-items: center; gap: .8rem;
+    padding: 0 1.6rem 1.2rem 2.4rem;
+    background: var(--blanc);
+    border-radius: 0 0 140px 0 / 0 0 70px 0;
+    box-shadow: 0 6px 0 -2px var(--bordure);
+    text-decoration: none;
+}
+.logo-livre { width: 64px; height: 48px; flex-shrink: 0; }
+.logo-texte { display: flex; flex-direction: column; line-height: 1.05; }
+.logo-nom { font-size: 2.3rem; font-weight: 600; color: var(--violet); letter-spacing: -.5px; }
+.logo-nom strong { color: var(--accent); font-weight: 700; }
+.logo-slogan { font-size: .82rem; color: var(--texte-doux); margin-top: .3rem; }
+
+.menu-principal ul {
+    list-style: none; margin: 0; padding: 0 1.5rem 0 0;
+    display: flex; height: 100%;
+}
+.menu-principal a {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem;
+    height: 100%; padding: 0 1.25rem;
+    color: #fff; text-decoration: none;
+    font-size: 1.12rem; font-weight: 600;
+}
+.menu-principal .icone { width: 36px; height: 36px; stroke-width: 1.3; }
+.menu-principal a::after {
+    content: ""; position: absolute; left: .7rem; right: .7rem; bottom: 0;
+    height: 5px; background: var(--accent);
+    transform: scaleX(0); transition: transform .2s;
+}
+.menu-principal a:hover { color: #fff; background: rgba(255,255,255,.07); }
+.menu-principal a:hover::after,
+.menu-principal a.actif::after { transform: scaleX(1); }
+
+.bouton-menu { display: none; }
+
+/* ---------- Bandeau lavande avec la pile de livres ---------- */
+.bandeau {
+    max-width: 1280px; margin: 0 auto;
+    height: 150px;
+    display: flex; justify-content: flex-end; align-items: flex-end;
+    padding-right: 4.5rem;
+}
+.pile-livres { width: 150px; height: auto; margin-bottom: -2px; }
+
+/* ---------- Mise en page : contenu + colonne de droite ---------- */
+.mise-en-page {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: minmax(0, 1fr) 270px;
+    align-items: start;
+}
+
+.carte-principale {
+    background: var(--blanc);
+    border: 1.5px solid var(--bordure); border-left: 0;
+    border-radius: 0 var(--rayon) 0 0;
+    min-height: 60vh;
+    padding-bottom: 3rem;
+}
+.colonne {
+    background: #faf9fc;
+    border: 1.5px solid var(--bordure); border-left: 0; border-right: 0;
+    border-radius: var(--rayon) 0 0 0;
+    margin-top: 2.2rem;
+    padding: 1.4rem 1.5rem 2rem;
+    min-height: 60vh;
+}
+
+.fil-ariane ol {
+    list-style: none; margin: 0; padding: 1.1rem 1.4rem 0;
+    display: flex; flex-wrap: wrap; gap: .3rem; font-size: .95rem;
+}
+.fil-ariane li { display: flex; align-items: center; gap: .3rem; }
+.fil-ariane li::before { content: "→"; color: var(--violet-clair); }
+
+/* Grand titre avec son icône et le trait orange en dessous */
+.titre-page {
+    display: flex; align-items: center; gap: 1.2rem;
+    padding: 1.2rem 1.4rem 1rem;
+    position: relative;
+}
+.titre-page::after {
+    content: ""; position: absolute; left: 0; bottom: 0;
+    width: 135px; height: 3px; background: var(--accent);
+}
+.titre-page .icone { width: 38px; height: 38px; color: var(--violet); stroke-width: 1.3; }
+.titre-page h1 { margin: 0; font-size: 2.05rem; font-weight: 600; color: var(--violet); line-height: 1.2; }
+
+.contenu { padding: 1.4rem 5rem 0 5rem; max-width: 980px; }
+
+h2 {
+    font-size: 1.65rem; font-weight: 600; color: var(--violet);
+    margin: 2.2rem 0 1rem; padding-bottom: .6rem; position: relative;
+}
+h2::after {
+    content: ""; position: absolute; left: 0; bottom: 0;
+    width: 135px; height: 3px; background: var(--accent);
+}
+section:first-child h2 { margin-top: .8rem; }
+
+/* ---------- Colonne de droite ---------- */
+.liens-compte { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+.liens-compte li { margin: .35rem 0; font-size: .95rem; }
+.liens-compte a { display: inline-flex; align-items: center; gap: .45rem; }
+.liens-compte .icone { width: 20px; height: 20px; }
+.bonjour { font-weight: 700; color: var(--violet); }
+
+.titre-colonne { font-size: 1.1rem; margin: 1.2rem 0 .8rem; }
+.titre-colonne::after { width: 60px; }
+
+.liens-etats { list-style: none; margin: 0; padding: 0; }
+.liens-etats a {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: .45rem .2rem; text-decoration: none; border-bottom: 1px dashed var(--bordure);
+}
+.liens-etats .nb { font-weight: 700; color: var(--violet); }
+
+.recherche-colonne { margin-top: 1.8rem; }
+.recherche-colonne label { display: block; font-weight: 600; color: var(--violet); margin-bottom: .3rem; }
+
+/* ---------- Recherche ---------- */
+.champ-recherche { display: flex; }
+.champ-recherche input {
+    flex: 1; min-width: 0; font: inherit; padding: .45rem .8rem;
+    border: 1.5px solid var(--bordure); border-right: 0; border-radius: 999px 0 0 999px;
+}
+.champ-recherche button {
+    font: inherit; font-weight: 600; cursor: pointer;
+    background: var(--violet); color: #fff; border: 0;
+    padding: 0 .8rem; border-radius: 0 999px 999px 0;
+    display: inline-flex; align-items: center; gap: .4rem;
+}
+.champ-recherche button:hover { background: var(--violet-fonce); }
+.champ-recherche.grand input { padding: .75rem 1.2rem; font-size: 1.1rem; }
+.champ-recherche.grand button { padding: 0 1.4rem; font-size: 1.05rem; }
+.recherche-principale { margin: 1.5rem 0 .5rem; max-width: 560px; }
+.recherche-principale label { display: block; font-weight: 600; font-size: 1.1rem; margin-bottom: .4rem; }
+
+/* ---------- Filtres du catalogue ---------- */
+.filtres {
+    display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem;
+    background: var(--fond); border-radius: 16px; padding: 1rem 1.2rem;
+}
+.filtre { display: flex; flex-direction: column; }
+.filtre label { font-weight: 600; color: var(--violet); font-size: .95rem; }
+.filtre input, .filtre select, .champ input, .champ select {
+    font: inherit; padding: .45rem .75rem;
+    border: 1.5px solid var(--bordure); border-radius: 10px; background: #fff;
+}
+.filtre input { min-width: 220px; }
+.nb-resultats { color: var(--texte-doux); margin: 1.2rem 0 .4rem; }
+.lien-discret { font-size: .95rem; align-self: center; }
+
+/* ---------- Grille de livres ---------- */
+.grille-livres {
+    list-style: none; margin: 1rem 0 1.5rem; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.4rem;
+}
+.carte-livre {
+    display: flex; flex-direction: column; align-items: flex-start; gap: .5rem;
+    height: 100%; padding: .8rem; text-decoration: none; color: var(--texte);
+    border: 1.5px solid var(--bordure); border-radius: 16px; background: #fff;
+    transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+.carte-livre:hover { transform: translateY(-3px); border-color: var(--violet-clair); box-shadow: 0 8px 18px rgba(75,36,131,.13); color: var(--texte); }
+.carte-livre-titre { font-weight: 700; font-size: 1.05rem; color: var(--violet); line-height: 1.25; }
+
+/* ---------- Couvertures ---------- */
+.couverture {
+    display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover;
+    border-radius: 6px 10px 10px 6px;
+    box-shadow: inset 6px 0 0 rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.12);
+}
+.couverture-auto {
+    position: relative; display: flex; flex-direction: column; justify-content: space-between;
+    padding: 1rem .8rem .7rem 1.1rem; color: #fff; overflow: hidden;
+}
+.couverture-auto::before {
+    content: ""; position: absolute; right: -30%; top: 38%;
+    width: 90%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.13);
+}
+.couverture-titre { position: relative; font-weight: 700; font-size: 1.1rem; line-height: 1.15; word-break: break-word; }
+.couverture-marque { position: relative; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.teinte-1 { background: linear-gradient(160deg, #5a2d99, #351760); }
+.teinte-2 { background: linear-gradient(160deg, #ea5a33, #b8300f); }
+.teinte-3 { background: linear-gradient(160deg, #2f7f8f, #1c5560); }
+.teinte-4 { background: linear-gradient(160deg, #8a58c9, #5a2d99); }
+.teinte-5 { background: linear-gradient(160deg, #d98a1f, #a86311); }
+.teinte-6 { background: linear-gradient(160deg, #3a6fb0, #23497a); }
+
+.couverture.grande { max-width: 240px; }
+.couverture.grande .couverture-titre { font-size: 1.6rem; }
+.couverture.mini { width: 46px; padding: .3rem; border-radius: 3px 5px 5px 3px; }
+.couverture.mini .couverture-titre { font-size: .45rem; }
+.couverture.mini .couverture-marque { display: none; }
+
+/* ---------- Badges d'état ---------- */
+.badge {
+    display: inline-block; font-size: .82rem; font-weight: 700;
+    padding: .1rem .7rem; border-radius: 999px; white-space: nowrap;
+}
+.badge-dispo    { background: var(--vert-fond);   color: var(--vert); }
+.badge-emprunte { background: var(--orange-fond); color: var(--accent-fonce); }
+.badge-indispo  { background: var(--gris-fond);   color: var(--gris); }
+
+/* ---------- Fiche livre ---------- */
+.fiche-livre { display: grid; grid-template-columns: 240px 1fr; gap: 2.5rem; align-items: start; margin-top: .5rem; }
+.fiche-infos { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: .7rem 1.5rem; font-size: 1.08rem; }
+.fiche-infos dt { font-weight: 700; color: var(--violet); }
+.fiche-infos dd { margin: 0; }
+
+.encart { border-radius: 14px; padding: .9rem 1.2rem; margin: 2rem 0 1rem; border-left: 6px solid; }
+.encart-ok      { background: var(--vert-fond);   border-color: var(--vert); }
+.encart-attente { background: var(--orange-fond); border-color: var(--accent); }
+.encart-neutre  { background: var(--gris-fond);   border-color: var(--gris); }
+
+/* ---------- Boutons ---------- */
+.bouton {
+    display: inline-flex; align-items: center; gap: .45rem;
+    font: inherit; font-weight: 700; font-size: 1rem; text-decoration: none; cursor: pointer;
+    background: var(--violet); color: #fff; border: 2px solid var(--violet);
+    border-radius: 999px; padding: .5rem 1.3rem;
+}
+.bouton:hover { background: var(--violet-fonce); border-color: var(--violet-fonce); color: #fff; }
+.bouton-secondaire { background: #fff; color: var(--violet); }
+.bouton-secondaire:hover { background: var(--fond); color: var(--violet); }
+.actions { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin: 1.2rem 0; }
+
+.bouton-mini {
+    display: inline-flex; align-items: center; gap: .3rem;
+    font: inherit; font-size: .88rem; font-weight: 600; text-decoration: none; cursor: pointer;
+    background: #fff; color: var(--violet); border: 1.5px solid var(--violet);
+    border-radius: 999px; padding: .15rem .75rem;
+}
+.bouton-mini .icone { width: 16px; height: 16px; }
+.bouton-mini:hover { background: var(--violet); color: #fff; }
+.bouton-mini.danger { color: var(--accent-fonce); border-color: var(--accent); }
+.bouton-mini.danger:hover { background: var(--accent); color: #fff; }
+
+/* ---------- Formulaires ---------- */
+.formulaire { max-width: 560px; margin-top: 1rem; }
+.formulaire.etroit { max-width: 380px; }
+.champ { display: flex; flex-direction: column; gap: .3rem; margin-bottom: 1.2rem; }
+.champ label { font-weight: 700; color: var(--violet); }
+.champ input:focus, .champ select:focus, .filtre input:focus, .filtre select:focus { border-color: var(--violet); }
+.obligatoire { color: var(--accent); }
+.aide { font-size: .9rem; color: var(--texte-doux); margin: .2rem 0 0; }
+.case { display: flex; align-items: center; gap: .5rem; font-weight: 500 !important; color: var(--texte) !important; }
+.apercu-couverture { margin-bottom: .3rem; }
+
+/* ---------- Messages ---------- */
+.alerte { border-radius: 12px; padding: .8rem 1.1rem; margin: 0 0 1.2rem; font-weight: 600; }
+.alerte ul { margin: 0; padding-left: 1.2rem; }
+.alerte-succes { background: var(--vert-fond); color: var(--vert); }
+.alerte-erreur { background: var(--orange-fond); color: var(--accent-fonce); }
+.alerte-info   { background: var(--fond); color: var(--violet); }
+.vide { background: var(--fond); border-radius: 14px; padding: 1.2rem; text-align: center; color: var(--texte-doux); }
+
+/* ---------- Étapes de l'accueil ---------- */
+.etapes { list-style: none; counter-reset: etape; padding: 0; margin: 0; display: grid; gap: .8rem; }
+.etapes li { counter-increment: etape; display: flex; align-items: center; gap: .9rem; }
+.etapes li::before {
+    content: counter(etape); flex-shrink: 0;
+    width: 2.1rem; height: 2.1rem; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--accent); color: #fff; font-weight: 700;
+}
+
+/* ---------- Tableau de l'espace maîtresse ---------- */
+.tableau-defilant { overflow-x: auto; }
+.tableau { width: 100%; border-collapse: collapse; font-size: .98rem; }
+.tableau th {
+    text-align: left; color: var(--violet); font-weight: 700;
+    border-bottom: 3px solid var(--accent); padding: .6rem .6rem;
+}
+.tableau td { border-bottom: 1px solid var(--bordure); padding: .55rem .6rem; vertical-align: middle; }
+.tableau tbody tr:hover { background: #faf9fc; }
+.tableau small { color: var(--texte-doux); }
+.form-etat { display: flex; gap: .4rem; align-items: center; }
+.form-etat select { font: inherit; font-size: .92rem; padding: .25rem .5rem; border: 1.5px solid var(--bordure); border-radius: 8px; }
+.cellule-actions { white-space: nowrap; }
+.cellule-actions form { display: inline; }
+
+/* ---------- Pagination ---------- */
+.pagination ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.pagination a, .pagination span {
+    display: grid; place-items: center; min-width: 2.3rem; height: 2.3rem;
+    border-radius: 50%; font-weight: 700; text-decoration: none;
+    border: 1.5px solid var(--bordure);
+}
+.pagination span { background: var(--violet); color: #fff; border-color: var(--violet); }
+
+/* ---------- Pied de page ---------- */
+.pied { background: var(--violet); color: #fff; text-align: center; padding: 1.6rem 1rem; margin-top: 0; }
+.pied ul { list-style: none; margin: 0 0 .6rem; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 2rem; }
+.pied a { color: #fff; }
+.pied a:hover { color: #ffd6c9; }
+.pied p { margin: 0; font-size: .9rem; opacity: .85; }
+
+/* ---------- Écrans moyens et téléphones ---------- */
+@media (max-width: 1100px) {
+    .entete { padding-left: 290px; }
+    .logo { width: 280px; padding-left: 1.4rem; }
+    .logo-nom { font-size: 1.9rem; }
+    .menu-principal a { padding: 0 .75rem; font-size: 1rem; }
+    .contenu { padding: 1.2rem 2.5rem 0; }
+}
+
+@media (max-width: 900px) {
+    .entete { flex-direction: column; padding: 0; min-height: 0; }
+    .logo { position: static; width: 100%; height: auto; padding: 1rem 1.2rem; border-radius: 0 0 60px 0 / 0 0 30px 0; }
+    .bouton-menu {
+        display: inline-flex; align-items: center; gap: .4rem; align-self: flex-end;
+        margin: .6rem 1rem; font: inherit; font-weight: 700; color: #fff;
+        background: transparent; border: 1.5px solid #fff; border-radius: 999px; padding: .3rem 1rem; cursor: pointer;
+    }
+    .menu-principal { display: none; }
+    .menu-principal.ouvert { display: block; }
+    .menu-principal ul { flex-direction: column; padding: 0 0 .6rem; }
+    .menu-principal a { flex-direction: row; justify-content: flex-start; padding: .75rem 1.4rem; }
+    .menu-principal .icone { width: 26px; height: 26px; }
+    .menu-principal a::after { left: 0; right: auto; top: 0; bottom: 0; width: 5px; height: auto; transform: scaleY(0); }
+    .menu-principal a.actif::after, .menu-principal a:hover::after { transform: scaleY(1); }
+
+    .bandeau { height: 70px; padding-right: 1.5rem; }
+    .pile-livres { width: 80px; }
+    .mise-en-page { grid-template-columns: minmax(0, 1fr); }
+    .titre-page h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.35rem; }
+    .champ-recherche.grand button { padding: 0 1rem; }
+    .grille-livres { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: .9rem; }
+    .carte-principale { border-left: 1.5px solid var(--bordure); border-radius: var(--rayon) var(--rayon) 0 0; margin: 0 .5rem; min-height: 0; }
+    .colonne { margin: 1.5rem .5rem 0; border: 1.5px solid var(--bordure); border-radius: var(--rayon); min-height: 0; }
+    .contenu { padding: 1rem 1.2rem 0; }
+    .fiche-livre { grid-template-columns: 1fr; }
+    .couverture.grande { max-width: 200px; }
+    .filtre input { min-width: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}

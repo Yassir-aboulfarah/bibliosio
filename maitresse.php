@@ -1,0 +1,91 @@
+<?php
+// =====================================================================
+//  maitresse.php : le tableau de bord de la maîtresse
+//  Tu y gères les livres : changer l'état, modifier, supprimer, ajouter.
+// =====================================================================
+require_once __DIR__ . '/inc/init.php';
+exiger_connexion();
+
+$etats = liste_etats($bdd);
+
+// Tu récupères tous les livres, avec la date de retour prévue
+// quand un emprunt est en cours (DateRetour vide).
+$livres = $bdd->query(
+    'SELECT L.IdLIVRE, L.TitreLivre, L.CdETAT, L.ImageLivre, E.LibEtat,
+            (SELECT MAX(EM.DatePrevue) FROM EMPRUNT EM
+             WHERE EM.IdLIVRE = L.IdLIVRE AND EM.DateRetour IS NULL) AS RetourPrevu
+     FROM LIVRE L JOIN ETAT E ON E.CdETAT = L.CdETAT
+     ORDER BY L.TitreLivre'
+)->fetchAll();
+
+$titrePage  = 'Espace maîtresse';
+$pageActive = 'maitresse';
+$iconePage  = 'maitresse';
+require __DIR__ . '/inc/entete.php';
+?>
+
+<p class="actions">
+    <a class="bouton" href="livre_form.php"><?= icone('plus') ?> Ajouter un livre</a>
+</p>
+
+<h2>Les <?= count($livres) ?> livres de la bibliothèque</h2>
+
+<div class="tableau-defilant">
+    <table class="tableau">
+        <caption class="visuellement-cache">Liste des livres avec leur état et les actions possibles</caption>
+        <thead>
+            <tr>
+                <th scope="col">N°</th>
+                <th scope="col">Couverture</th>
+                <th scope="col">Titre</th>
+                <th scope="col">État</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($livres as $livre): ?>
+                <tr>
+                    <td><?= (int) $livre['IdLIVRE'] ?></td>
+                    <td><?= couverture($livre, 'mini') ?></td>
+                    <td>
+                        <a href="livre.php?id=<?= (int) $livre['IdLIVRE'] ?>"><?= e($livre['TitreLivre']) ?></a>
+                        <?php if ($livre['RetourPrevu']): ?>
+                            <br><small>Retour prévu le <?= e(date_fr($livre['RetourPrevu'])) ?></small>
+                        <?php endif; ?>
+                    </td>
+                    <td>
+                        <!-- Changement rapide de l'état -->
+                        <form class="form-etat" method="post" action="livre_etat.php">
+                            <?= csrf_champ() ?>
+                            <input type="hidden" name="id" value="<?= (int) $livre['IdLIVRE'] ?>">
+                            <label class="visuellement-cache" for="etat-<?= (int) $livre['IdLIVRE'] ?>">
+                                État de <?= e($livre['TitreLivre']) ?>
+                            </label>
+                            <select id="etat-<?= (int) $livre['IdLIVRE'] ?>" name="etat" data-envoi-auto>
+                                <?php foreach ($etats as $et): ?>
+                                    <option value="<?= (int) $et['CdETAT'] ?>"<?= (int) $et['CdETAT'] === (int) $livre['CdETAT'] ? ' selected' : '' ?>>
+                                        <?= e($et['LibEtat']) ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                            <button type="submit" class="bouton-mini">OK</button>
+                        </form>
+                    </td>
+                    <td class="cellule-actions">
+                        <a class="bouton-mini" href="livre_form.php?id=<?= (int) $livre['IdLIVRE'] ?>"
+                           aria-label="Modifier <?= e($livre['TitreLivre']) ?>"><?= icone('crayon') ?> Modifier</a>
+                        <form method="post" action="livre_supprimer.php"
+                              data-confirmer="Supprimer définitivement « <?= e($livre['TitreLivre']) ?> » ?">
+                            <?= csrf_champ() ?>
+                            <input type="hidden" name="id" value="<?= (int) $livre['IdLIVRE'] ?>">
+                            <button type="submit" class="bouton-mini danger"
+                                    aria-label="Supprimer <?= e($livre['TitreLivre']) ?>"><?= icone('poubelle') ?> Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+</div>
+
+<?php require __DIR__ . '/inc/pied.php'; ?>
