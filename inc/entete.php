@@ -28,6 +28,7 @@ $menu = [
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dosis:wght@400;500;600;700&display=swap">
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/bibliosio.js" defer></script>
 </head>
@@ -43,9 +44,17 @@ $menu = [
 <header class="entete">
     <a class="logo" href="index.php" aria-label="<?= e(APP_NOM) ?> - retour à l'accueil">
         <svg class="logo-livre" viewBox="0 0 64 48" aria-hidden="true">
-            <path d="M32 10C24 4 12 4 4 8v34c8-4 20-4 28 2z" fill="#4b2483"/>
-            <path d="M32 10c8-6 20-6 28-2v34c-8-4-20-4-28 2z" fill="#e2401c"/>
-            <path d="M32 10v34" stroke="#fff" stroke-width="2"/>
+            <!-- Le hibou qui lit : la mascotte de BiblioSio -->
+            <path d="M20 30C18 18 22 8 26 6l2 5c2-1 6-1 8 0l2-5c4 2 8 12 6 24z" fill="#4b2483"/>
+            <ellipse cx="32" cy="27" rx="8" ry="7" fill="#7a4fb8"/>
+            <circle cx="27" cy="18" r="5.2" fill="#fff"/><circle cx="37" cy="18" r="5.2" fill="#fff"/>
+            <circle cx="27.6" cy="18.4" r="2.4" fill="#351760"/><circle cx="36.4" cy="18.4" r="2.4" fill="#351760"/>
+            <circle cx="28.3" cy="17.6" r=".8" fill="#fff"/><circle cx="37.1" cy="17.6" r=".8" fill="#fff"/>
+            <path d="M30.2 22.5 32 25.5l1.8-3z" fill="#f2a81d"/>
+            <path d="M32 33c-7-4-19-4-27-1v14c8-3 20-3 27 1z" fill="#e2401c"/>
+            <path d="M32 33c7-4 19-4 27-1v14c-8-3-20-3-27 1z" fill="#b8300f"/>
+            <path d="M32 33v14" stroke="#fff" stroke-width="1.6"/>
+            <path d="M54 6l1.3 3.7L59 11l-3.7 1.3L54 16l-1.3-3.7L49 11l3.7-1.3z" fill="#f2a81d"/>
         </svg>
         <span class="logo-texte">
             <span class="logo-nom">Biblio<strong>Sio</strong></span>

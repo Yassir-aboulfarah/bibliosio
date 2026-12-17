@@ -116,9 +116,8 @@ function fichier_couverture(?string $image): ?string
 }
 
 /**
- * Tu affiches la couverture du livre. Si l'image n'existe pas
- * (c'est le cas du jeu d'essai : LIV1, LIV2...), tu fabriques
- * une couverture colorée avec le titre.
+ * Tu affiches la couverture du livre (images/livres/LIV1.png... pour le jeu d'essai).
+ * Si le fichier n'existe pas, tu fabriques une couverture colorée avec le titre.
  */
 function couverture(array $livre, string $classe = ''): string
 {

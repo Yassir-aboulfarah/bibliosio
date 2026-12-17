@@ -6,6 +6,8 @@ inc/config_bdd.php
 images/livres/*
 !images/livres/.gitkeep
 !images/livres/.htaccess
+# ... sauf les 36 couvertures du jeu d'essai (LIV1.png à LIV36.png)
+!images/livres/LIV*.png
 
 # Fichiers du système et des éditeurs
 .DS_Store
