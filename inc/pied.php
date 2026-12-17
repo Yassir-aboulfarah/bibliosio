@@ -46,7 +46,7 @@ $compteurs = $bdd->query(
         <form class="recherche-colonne" action="catalogue.php" method="get" role="search">
             <label for="q-colonne">Chercher un titre</label>
             <div class="champ-recherche">
-                <input type="search" id="q-colonne" name="q" placeholder="Ex. : LIVRE A">
+                <input type="search" id="q-colonne" name="q" placeholder="Ex. : Camus, Le Petit Prince">
                 <button type="submit" aria-label="Lancer la recherche"><?= icone('recherche') ?></button>
             </div>
         </form>
