@@ -23,5 +23,12 @@ if ($livre === null || !in_array($etat, $etatsValides, true)) {
 $req = $bdd->prepare('UPDATE LIVRE SET CdETAT = :etat WHERE IdLIVRE = :id');
 $req->execute(['etat' => $etat, 'id' => $id]);
 
+// Si le livre n'est plus « Emprunté », l'emprunt en cours est terminé aujourd'hui :
+// sinon la fiche afficherait encore une date de retour pour un livre sur l'étagère.
+if ($etat !== ETAT_EMPRUNTE) {
+    $req = $bdd->prepare('UPDATE EMPRUNT SET DateRetour = :aujourdhui WHERE IdLIVRE = :id AND DateRetour IS NULL');
+    $req->execute(['aujourdhui' => date('Y-m-d'), 'id' => $id]);
+}
+
 flash('succes', '« ' . $livre['TitreLivre'] . ' » a bien changé d\'état.');
 rediriger('maitresse.php');

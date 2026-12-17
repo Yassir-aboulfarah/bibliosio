@@ -286,6 +286,7 @@ section:first-child h2 { margin-top: .8rem; }
 .badge-dispo    { background: var(--vert-fond);   color: var(--vert); }
 .badge-emprunte { background: var(--orange-fond); color: var(--accent-fonce); }
 .badge-indispo  { background: var(--gris-fond);   color: var(--gris); }
+.badge-retard   { background: var(--accent); color: #fff; margin-left: .3rem; }
 
 /* ---------- Fiche livre ---------- */
 .fiche-livre { display: grid; grid-template-columns: 240px 1fr; gap: 2.5rem; align-items: start; margin-top: .5rem; }

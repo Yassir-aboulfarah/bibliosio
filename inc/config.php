@@ -29,6 +29,13 @@ define('URL_COUVERTURES', 'images/livres/');
 define('TAILLE_MAX_COUVERTURE', 2 * 1024 * 1024);
 
 // Mot de passe de départ créé par le script SQL (public) : il doit être changé
+// Les dates (emprunts, retours) sont celles de la France, même si le serveur est réglé autrement
+date_default_timezone_set('Europe/Paris');
+
+// Emprunts : durée conseillée et durée maximale, en jours
+define('EMPRUNT_DUREE_CONSEILLEE', 14);
+define('EMPRUNT_DUREE_MAX', 60);
+
 define('MDP_DE_DEPART', 'Biblio-CP-2026');
 
 // Longueur minimale d'un nouveau mot de passe (recommandation ANSSI : 12 caractères)

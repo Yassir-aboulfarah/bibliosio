@@ -14,6 +14,8 @@ Application web PHP de la bibliothèque de la classe (atelier professionnel BTS 
 | `livre_form.php` | Ajouter un livre ou le modifier (titre, état, couverture) | Maîtresse |
 | `livre_etat.php`, `livre_supprimer.php` | Traitements des formulaires du tableau de bord | Maîtresse |
 | `mot_de_passe.php` | Changer le mot de passe de la maîtresse | Maîtresse |
+| `emprunt.php` | Prêter un livre disponible à un élève, avec la date de retour prévue | Maîtresse |
+| `emprunt_retour.php` | Noter le retour d'un livre (bouton « Rendu ») | Maîtresse |
 
 ## Installation (WAMP, XAMPP, MAMP ou Laragon)
 
@@ -92,6 +94,7 @@ bibliosio/
 | `mot_de_passe.php` + avertissement « mot de passe de départ » | Changer le mot de passe sans passer par phpMyAdmin, 12 caractères minimum |
 | Déconnexion après 30 minutes sans activité | L'ordinateur de la classe peut rester allumé devant les élèves |
 | En-têtes `nosniff`, `X-Frame-Options`, `Referrer-Policy` | Protections supplémentaires du navigateur (type de fichier, clickjacking) |
+| Prêt et retour des livres (`emprunt.php`, `emprunt_retour.php`) | La table EMPRUNT est enfin remplie par l'application : la fiche affiche la date de retour prévue, le tableau de bord montre l'élève et les retards |
 
 ## Liens
 
